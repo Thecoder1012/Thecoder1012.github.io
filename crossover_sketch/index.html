@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crossover Sketching: Creating Child Sketches from the Strokes of Their Parents</title>
+  <meta name="description" content="Given parent sketches and a target word, Crossover Sketching creates a child sketch using only copies of the parents’ strokes, each bent slightly.">
+  <meta name="author" content="Arkaprabha Basu, Chaitat Utintu, Yi-Zhe Song">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crossover Sketching: Creating Child Sketches from the Strokes of Their Parents">
+  <meta property="og:description" content="Creating child sketches from the strokes of their parents.">
+  <meta property="og:url" content="https://thecoder1012.github.io/crossover_sketch/">
+  <meta property="og:image" content="https://thecoder1012.github.io/crossover_sketch/assets/img/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://thecoder1012.github.io/crossover_sketch/">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand paper-title" href="#top"><span class="cross"><span class="t-coral">C</span><span class="t-orange">r</span><span class="t-teal">o</span><span class="t-blue">s</span><span class="t-purple">s</span><span class="t-pink">o</span><span class="t-coral">v</span><span class="t-orange">e</span><span class="t-teal">r</span></span> <img class="sketching" src="./assets/img/sketching.svg" alt="Sketching" width="70" height="12"></a>
+    <nav aria-label="Page sections">
+      <a href="#video">Video</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#play">Game</a>
+      <a href="#method">Method</a>
+      <a href="#uses">Use cases</a>
+      <a href="#scenes">Scenes</a>
+      <a href="#results">Results</a>
+      <!-- <a href="#bibtex">BibTeX</a> -->
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============================================================ hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="paper-title"><span class="cross"><span class="t-coral">C</span><span class="t-orange">r</span><span class="t-teal">o</span><span class="t-blue">s</span><span class="t-purple">s</span><span class="t-pink">o</span><span class="t-coral">v</span><span class="t-orange">e</span><span class="t-teal">r</span></span> <img class="sketching" src="./assets/img/sketching.svg" alt="Sketching" width="70" height="12"></h1>
+        <p class="subtitle">Creating Child Sketches from the Strokes of Their Parents</p>
+        <p class="authors">
+          <a href="https://thecoder1012.github.io/">Arkaprabha Basu</a><sup>1,2</sup>,&nbsp;
+          <a href="https://chaitron.github.io/">Chaitat Utintu</a><sup>1,3</sup>,&nbsp;
+          <a href="https://www.surrey.ac.uk/people/yi-zhe-song">Yi-Zhe Song</a><sup>1</sup>
+        </p>
+        <p class="affil"><span><sup>1</sup>SketchX, CVSSP, University of Surrey</span><span><sup>2</sup>CoSTAR National Lab</span><span><sup>3</sup>UKRI AI: CDT in AI for Digital Media Inclusion</span></p>
+        <div class="links" aria-label="Publication links">
+          <!-- Paper: put paper.pdf next to index.html, then uncomment.
+          <a href="./paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6zm0 3.4h5v1.6H8v-1.6z"/></svg>Paper</a>
+          -->
+          <!-- arXiv: replace ARXIV_ID, then uncomment.
+          <a href="https://arxiv.org/abs/ARXIV_ID" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7l3 4h6v14H4V3zm2 2v14h12V9h-5L10 5H6z"/></svg>arXiv</a>
+          -->
+          <!-- Code: replace the repository URL, then uncomment.
+          <a href="https://github.com/USER/REPO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 011-2.7 3.6 3.6 0 01.1-2.7s.8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 011 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>Code</a>
+          -->
+          <a href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Video</a>
+          <a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7L3 17.3zM20.7 7a1 1 0 000-1.4l-2.3-2.3a1 1 0 00-1.4 0l-1.8 1.8 3.7 3.7L20.7 7z"/></svg>Game</a>
+        </div>
+      </div>
+
+      <figure class="pedigree" id="hero" aria-label="A child sketch being made from its parents' strokes">
+        <svg id="hero-svg" viewBox="0 0 760 840" role="img" aria-labelledby="hero-cap"></svg>
+        <figcaption class="caption hand" id="hero-cap"></figcaption>
+        <p class="note">Crossover Sketching in action</p>
+        <div class="playlist" id="hero-list" role="group" aria-label="Choose an example"></div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ============================================================ video -->
+  <section class="bench" id="video">
+    <div class="wrap">
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="./assets/img/video-poster.jpg" width="1920" height="1080" aria-label="Crossover Sketching video">
+          <source src="./assets/video/crossover_sketching_4min.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ abstract -->
+  <section id="abstract" class="abstract">
+    <div class="narrow">
+      <h2>Abstract</h2>
+      <p>Strokes do not care which object they belong to: bent a little, the strokes of a fish’s fin become the antlers of a deer, and a dog’s ears become its ears. Can a new object then be built entirely from strokes we already have? We introduce <strong>crossover sketching</strong>: given two or more parent sketches and a target word, we assemble a child using only copies of the parents’ strokes, each bent slightly; no stroke is drawn and the parents stay untouched.</p>
+      <p>Score distillation bends strokes well, but cannot tell which strokes belong to the new object, so the result stays cluttered, one parent takes over, and the parents still show through. A person sees all of this at a glance, and so does a vision–language model, so we let one referee the optimisation. Verified pruning drops a weak stroke only if the referee still sees the target without it, contrastive steering pulls the child towards the target and away from its parents, and a simple floor makes every parent contribute.</p>
+      <p>On ControlSketch and Sketchy, children are recognised 30% and 43% more often than without the referee, and were rarely mistaken for a parent in a user study. The method scales to five parents and, qualitatively, to simple scenes, and because every stroke is inherited, children keep their parents’ drawing style, offering a way to grow sketch datasets without drawing anything.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ game -->
+  <section class="bench" id="play">
+    <div class="wrap">
+      <h2>You vs. Crossover Sketching</h2>
+      <p class="lead">Same parents, same target. Build yours from their strokes, then compare.</p>
+      <div class="puzzles" id="puzzles" role="group" aria-label="Choose a puzzle"></div>
+
+      <div class="game" id="game">
+        <div class="parents" id="game-parents"></div>
+        <div class="panel board" id="board-panel">
+          <div class="label"><span>You</span><span class="hand" id="game-target"></span></div>
+          <svg id="board" class="sk child-ink" viewBox="2 2 508 508" aria-label="Your sketch. Copied strokes can be moved and bent."></svg>
+          <div class="toolbar">
+            <button class="btn" id="g-all" type="button">Copy all</button>
+            <button class="btn" id="g-undo" type="button" disabled>Undo</button>
+            <button class="btn" id="g-clear" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="panel board ours-panel" id="ours-panel">
+          <div class="label"><span>Crossover Sketching</span><span id="ours-step"></span></div>
+          <svg id="ours" class="sk child-ink" viewBox="2 2 508 508" aria-label="Our result, optimised step by step."></svg>
+          <div class="ours-cover" id="ours-cover">
+            <button class="btn primary" id="g-ours" type="button">Show ours</button>
+          </div>
+          <div class="toolbar"><button class="btn" id="g-replay" type="button" hidden>Replay</button></div>
+        </div>
+      </div>
+
+      <div class="stats" id="g-stats" aria-live="polite"></div>
+      <div class="verdict" id="g-verdict" aria-live="polite"></div>
+      <ol class="howto">
+        <li data-n="1">Click or drag a parent stroke to copy it.</li>
+        <li data-n="2">Drag a copy to move it; drag its handles to bend it.</li>
+        <li data-n="3">Double-click a copy, or press Delete, to remove it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ method -->
+  <section id="method">
+    <div class="wrap">
+      <h2>Method</h2>
+      <figure class="figure-wide">
+        <img src="./assets/img/method.webp" width="2400" height="1143" loading="lazy" alt="Method overview: parent strokes are copied and bent by score distillation; parent necessity makes every parent contribute; a vision–language referee verifies removals and steers the child away from its parents.">
+      </figure>
+      <ol class="ideas">
+        <li><h3>Stroke donation</h3><p>Every parent stroke is copied into the child. Score distillation decides which copies stay and bends them slightly towards the target. No stroke is drawn.</p></li>
+        <li><h3>Parent necessity</h3><p>The child must match the target better than any single parent’s share of it, and every parent keeps a minimum number of strokes.</p></li>
+        <li><h3>Referee-guided optimisation</h3><p>A vision–language model verifies each pruning step and steers the child towards the target and away from its parents.</p></li>
+      </ol>
+
+      <div class="viewer" id="watch">
+        <div class="viewer-head">
+          <h3>Inside a run</h3>
+          <div class="runs" id="runs" role="group" aria-label="Choose a run"></div>
+        </div>
+        <div class="explorer">
+          <div class="parents" id="x-parents"></div>
+          <div class="childcol">
+            <div class="panel childbox">
+              <div class="label"><span id="x-step">Step 0</span><span class="hand" id="x-target"></span></div>
+              <svg id="x-child" class="sk child-ink" viewBox="2 2 508 508" aria-label="The child at the selected step."></svg>
+            </div>
+            <div class="transport">
+              <button class="play" id="x-play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="x-play-icon"><path d="M7 4v16l13-8z"/></svg></button>
+              <input type="range" id="x-scrub" min="0" max="1000" value="0" aria-label="Optimisation step">
+            </div>
+          </div>
+          <div class="side">
+            <div class="readout"><div class="big" id="x-kept">–</div><div>strokes kept</div></div>
+            <div class="panel">
+              <div class="label"><span>Referee confidence (log-odds)</span></div>
+              <svg id="x-chart" class="chart" viewBox="0 0 320 210" aria-label="The referee's confidence in the target and in each parent over the run."></svg>
+              <div class="legend" id="x-legend"></div>
+            </div>
+            <p class="phase" id="x-phase" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ use cases -->
+  <section class="bench chapter" id="uses">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Use cases</h2>
+        <label class="switch"><input type="checkbox" class="ink-toggle" checked> Colour by parent</label>
+      </div>
+      <div class="uc-targets">
+        <div class="uc-copy">
+          <h3>One pair, many targets</h3>
+          <p>The same two parents give a different child for every target word.</p>
+          <div class="words" id="t-words" role="group" aria-label="Target word"></div>
+        </div>
+        <div class="uc-stage">
+          <div class="t-parents" id="t-parents"></div>
+          <div class="panel t-child"><svg id="t-child" class="sk child-ink" viewBox="2 2 508 508" aria-label="The child for the selected target word."></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="more-parents" data-nav="uses">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div><h3>More parents, richer children</h3><p>The same target from two to five parents.</p></div>
+        <div class="seg" id="m-seg" role="group" aria-label="Number of parents"><span>Parents</span></div>
+      </div>
+      <div class="more-grid" id="m-grid"></div>
+    </div>
+  </section>
+
+  <section class="bench chapter" id="cross" data-nav="uses">
+    <div class="wrap two-up">
+      <div>
+        <h3>Parents from different datasets</h3>
+        <p>One parent from ControlSketch, one from Sketchy.</p>
+        <div class="pair-grid" id="x-grid"></div>
+      </div>
+      <div>
+        <h3>Unlabelled parents</h3>
+        <p>The referee is not told what the parents are. It names them itself, and its names are shown in quotes.</p>
+        <div class="unl-list" id="u-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="grow" data-nav="uses">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div><h3>Growing sketch datasets</h3><p>Categories that ControlSketch and Sketchy lack, and more examples of the ones they have, each in its dataset’s style.</p></div>
+        <div class="tabs" id="g-tabs" role="tablist" aria-label="Dataset growth"></div>
+      </div>
+      <div class="filters" id="g-filters"></div>
+      <div class="wall" id="g-wall"></div>
+      <button class="btn more" id="g-more" type="button" hidden>Show more</button>
+    </div>
+  </section>
+
+  <!-- ============================================================ scenes -->
+  <section class="bench chapter" id="scenes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Scenes</h2>
+        <label class="switch"><input type="checkbox" class="ink-toggle" checked> Colour by parent</label>
+      </div>
+      <div class="scene-feature">
+        <div class="panel sf-canvas"><svg id="sf-child" class="sk child-ink" viewBox="2 2 508 508" aria-label="A scene assembled from five object sketches."></svg></div>
+        <div class="sf-copy">
+          <p class="sf-prompt hand" id="sf-prompt"></p>
+          <p>Five object sketches and a caption. Every stroke of the scene is inherited from the objects.</p>
+          <div class="sf-parents" id="sf-parents"></div>
+        </div>
+      </div>
+      <div class="scene-wall" id="scene-wall"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="fscoco" data-nav="scenes">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div><h3>Scenes across three datasets</h3><p>FS-COCO scene sketches combined with ControlSketch and Sketchy objects as parents.</p></div>
+      </div>
+      <div class="fs-grid" id="fs-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ results -->
+  <section class="bench" id="results">
+    <div class="wrap">
+      <h2>Results</h2>
+      <div class="results-grid">
+        <div class="bars" id="bars"></div>
+        <div>
+          <h3>User study</h3>
+          <p class="small" style="margin:0 0 18px">40 participants, blind comparison.</p>
+          <div class="tiles">
+            <div class="tile"><div class="num">97.5%</div><div class="what">target recognised</div><div class="vs">Stroke of Surprise 57.5%, VLM selection 0%</div></div>
+            <div class="tile"><div class="num">2.5%</div><div class="what">mistaken for a parent</div><div class="vs">Stroke of Surprise 25%, VLM selection 55%</div></div>
+            <div class="tile"><div class="num">87.5%</div><div class="what">preferred</div><div class="vs">Stroke of Surprise 12.5%, VLM selection 0%</div></div>
+            <div class="tile"><div class="num">67.5%</div><div class="what">judged hand-drawn</div><div class="vs">Stroke of Surprise 22.5%, VLM selection 30%</div></div>
+          </div>
+          <h3 class="subhead" style="margin-top:40px">Dataset style</h3>
+          <p style="margin:0;font-size:16px">A classifier trained only on real ControlSketch sketches recognises our children with an F1 of <b>85.7</b> (Stroke of Surprise: 59.8). A class learned from 20 of our children alone reaches <b>88.1</b> F1 on ControlSketch and <b>78.5</b> on Sketchy.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Qualitative comparison</h3>
+      <figure class="figure-wide">
+        <img src="./assets/img/comparison.webp" width="2400" height="1581" loading="lazy" alt="Qualitative comparison: for six parent pairs and targets, methods that draw from text, an image editor, methods that reuse the given strokes, and ours.">
+        <figcaption>Text-to-sketch methods ignore the parents and the image editor works in pixels. Among methods that reuse the given strokes, VLM selection leaves the parents recognisable and Stroke of Surprise adds new strokes (black). Ours selects and slightly bends inherited strokes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ bibtex -->
+  <!-- BibTeX: replace ARXIV_ID, then uncomment this section and the "BibTeX" link in the top bar.
+  <section id="bibtex">
+    <div class="narrow bibwrap">
+      <div class="bib-head"><h2>BibTeX</h2><button class="btn" id="copy-bib" type="button">Copy</button></div>
+      <pre class="bib" id="bib-text">@article{basu2026crossover,
+  title   = {Crossover Sketching: Creating Child Sketches from the Strokes of Their Parents},
+  author  = {Basu, Arkaprabha and Utintu, Chaitat and Song, Yi-Zhe},
+  journal = {arXiv preprint arXiv:ARXIV_ID},
+  year    = {2026}
+}</pre>
+    </div>
+  </section>
+  -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This work is supported by the Arts and Humanities Research Council (AHRC) through the CoSTAR National Lab (AH/Y001060/1).</p>
+    <p>Parent sketches from ControlSketch, Sketchy and FS-COCO.</p>
+  </div>
+</footer>
+
+<dialog class="look" id="look" aria-label="Enlarged result">
+  <button class="close" type="button" id="look-close" aria-label="Close">×</button>
+  <div class="inner">
+    <div class="pgrid" id="look-parents"></div>
+    <div><svg id="look-child" class="sk child-ink" viewBox="2 2 508 508"></svg><p class="ctitle" id="look-title"></p></div>
+  </div>
+</dialog>
+
+<script src="./assets/data/finals.js"></script>
+<script src="./assets/data/index.js"></script>
+</body>
+</html>

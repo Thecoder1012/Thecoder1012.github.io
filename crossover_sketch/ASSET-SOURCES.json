@@ -1,0 +1,41 @@
+{
+  "description": "Every sketch, curve and clip comes from our own recorded runs and the supplementary video; nothing is redrawn or AI-enhanced.",
+  "video": {
+    "file": "assets/video/crossover_sketching_4min.mp4",
+    "source": "crossover_supplementary_video_4min.mp4 (the final 4-minute supplementary video)",
+    "changes": "re-encoded H.264 CRF 26 with faststart; the 'Supplementary video' label on the title card is covered for the first 11.8 s",
+    "sha256": "0ae8829bd5d77d94548f61f68ac569a377a66e545baea1290b53ff93ed3cdfa3"
+  },
+  "figures": [
+    {
+      "file": "assets/img/method.webp",
+      "source": "paper Figure 4 (method)"
+    },
+    {
+      "file": "assets/img/comparison.webp",
+      "source": "paper qualitative comparison figure"
+    }
+  ],
+  "title": {
+    "file": "assets/img/sketching.svg",
+    "source": "the paper's \\titlesketching macro (Augie, pdfrender FillStroke, LineWidth 0.45pt, \\Large) compiled with pdflatex and converted to outlines"
+  },
+  "runs": {
+    "folder": "assets/data/runs",
+    "count": 17,
+    "source": "recorded optimisation runs (steps.npz, result.json); positions quantised to 1/8 px, 160 frames per run"
+  },
+  "gallery": {
+    "source": "the runs behind the supplementary figures supp_04 (two datasets), supp_05 (many children), supp_12 (new categories), supp_13-14 (two to five parents; six shown), supp_15-16 (scenes; twelve shown); ours only"
+  },
+  "dropped": [
+    "pyramid scene (weak result)",
+    "base-crossover columns of the supplementary figures",
+    "paper Figures 1, 2, 3 and 5 (the page shows the results themselves; Figure 5's 24/23 % values need checking)",
+    "clips cut from the video (replaced by results drawn from the runs)"
+  ],
+  "finals": {
+    "file": "assets/data/finals.js",
+    "source": "last frame of 12 recorded runs (incl. fscoco_kitchen_r0)"
+  }
+}
