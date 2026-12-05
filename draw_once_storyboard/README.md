@@ -36,8 +36,9 @@ one line.
 5. **Results** — the two full ten-shot storyboards, the multi-shot and
    single-shot comparisons, what a waypoint changes, and the two
    sketch-as-a-tool cases.
-6. **ControlSketch-Story** — one line plus eight input sketches from the
-   released set.
+6. **ControlSketch-Story** — what the benchmark is, the headline counts, the
+   three subject tiers with their class lists, the per-story directory layout,
+   two example sketches, and the download.
 7. **BibTeX** — commented out until the arXiv id exists.
 
 Every figure opens full size on click.
@@ -76,9 +77,8 @@ Rasterised at 260–480 dpi with `pdftoppm`, downscaled to 1500–2600 px wide a
 saved as WebP at quality 86. `fig09_awi_quant_v2.pdf` is deliberately left out:
 it is the quantitative AWI figure.
 
-`assets/img/bench/*.webp` are eight input sketches taken straight from
-`controlsketch_story.zip` (`cs1_<id>/sketch/cs1_<id>.png`), margins trimmed,
-squared and resized to 420 px. Nothing else from the dataset is on the page.
+`assets/img/bench/*.webp` are two input sketches taken straight from the dataset
+(`cs1_0002`, `cs1_0057`), margins trimmed, squared and resized to 420 px.
 
 Logos and favicon are carried over from `crossover_sketch`; the social preview is
 cut from the teaser.
@@ -87,7 +87,20 @@ cut from the teaser.
 
 - `index.html`, `assets/style.css`, `assets/site.js`
 - `assets/img/fig/` — the paper figures
-- `assets/img/bench/` — eight ControlSketch-Story input sketches
+- `assets/img/bench/` — two ControlSketch-Story example sketches
+- `controlsketch_story.zip` — the dataset, served from the page
 - `assets/video/draw_once.mp4` — the project video
 
-Total: about 22 MB, the video included.
+Total: about 35 MB — 18.6 MB video, 13.6 MB dataset, 3 MB figures and page.
+Both large files are well under GitHub's 100 MB per-file limit.
+
+## The dataset download
+
+`controlsketch_story.zip` (13.6 MB) sits next to `index.html` and is linked from
+the hero's **Dataset** button and from the download button in the benchmark
+section, both as `./controlsketch_story.zip`. It holds 207 per-story archives,
+each with one `sketch/*.png`, ten `story/*.txt` and ten `static_prompt/*.txt`.
+
+If you would rather host it off the repository (Hugging Face, Drive), replace
+those two `href`s with the external URL and delete the zip from the folder —
+nothing else changes.
