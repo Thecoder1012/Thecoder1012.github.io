@@ -1,0 +1,91 @@
+# Draw Once, Tell the Story — project page
+
+Static, standalone project site for `/draw_once_storyboard/` in
+`Thecoder1012.github.io`, built the same way as `/crossover_sketch/`: no build
+step, no server-side code, no dependencies. Copy this folder to the repository
+root, next to `crossover_sketch/`, and push. The repository root already has
+`.nojekyll`.
+
+Page address once pushed: https://thecoder1012.github.io/draw_once_storyboard/
+
+Nothing is missing — unzip and push.
+
+## The video
+
+`assets/video/draw_once.mp4` is the supplementary video, re-encoded for the web
+the way the crossover page's video was: H.264 CRF 26, `+faststart` so it streams
+rather than downloads, AAC 128 kbps stereo. 4 min, 1920×1080 at 30 fps, 46.3 MB → 18.6 MB. The poster is its frame at 1 s.
+
+```
+ffmpeg -i INPUT.mp4 -c:v libx264 -crf 26 -preset medium -pix_fmt yuv420p \
+       -profile:v high -level 4.0 -movflags +faststart -c:a aac -b:a 128k -ac 2 \
+       assets/video/draw_once.mp4
+ffmpeg -i assets/video/draw_once.mp4 -ss 1 -frames:v 1 -q:v 3 assets/img/video-poster.jpg
+```
+
+## What is on the page
+
+Qualitative only — no table, no metric, no number anywhere.
+
+1. **Hero** — title, authors, links, and the teaser (Fig. 1): one narrative, two
+   sketches, two complete multi-shot videos.
+2. **Video** — the single project video.
+3. **Abstract** — the paper's abstract, with the quantitative sentence dropped.
+4. **Why one sketch** — Fig. 2 and its three failure cases, one line each.
+5. **Method** — the method overview (Fig. 3), three stage cards (SCA / CPI /
+   AWI), the CPI mechanism and the why-CPI comparison side by side, and the full
+   pipeline figure from `methodology_full_paper.pdf`.
+6. **Results** — the two full ten-shot storyboards, the multi-shot and
+   single-shot comparisons, what a waypoint changes, and the two
+   sketch-as-a-tool cases (scene layout, shot edit).
+7. **ControlSketch-Story** — three sentences; release details to be added.
+8. **BibTeX** — commented out until the arXiv id exists.
+
+Every figure opens full size on click.
+
+## Links to switch on later
+
+The Paper, arXiv and Code buttons are HTML comments inside `<div class="links">`.
+Uncomment one to switch it on:
+
+1. **Paper** — put the PDF next to `index.html` as `paper.pdf`.
+2. **arXiv** — replace `ARXIV_ID`.
+3. **Code** — replace `https://github.com/USER/REPO`.
+4. **BibTeX** — replace `ARXIV_ID`, then uncomment the section at the end of
+   `<main>` and the `BibTeX` link in the top bar's `<nav>`.
+
+## Figure provenance
+
+All figures are rendered from the arXiv source, no redrawing or upscaling:
+
+| file | source |
+|---|---|
+| `fig/teaser.webp` | `fig01_multichar_v5.pdf` |
+| `fig/why.webp` | `fig02_intro_v3.pdf` |
+| `fig/overview.webp` | `fig03_methodology_visual_v4.pdf` |
+| `fig/cpi_mech.webp` | `fig04_cpi_mech_finetuned.pdf` |
+| `fig/cpi_comp.webp` | `fig05b_cpi_comp_clean.pdf` |
+| `fig/singleshot.webp` | `fig06_singleshot_comp.pdf` |
+| `fig/multishot.webp` | `fig07_comparison_with_vace_v8.pdf` |
+| `fig/awi.webp` | `fig10_awi_qual_final.pdf` |
+| `fig/scene.webp` | `fig11_scene_v2.pdf` |
+| `fig/shotedit.webp` | `fig12_shotedit_v2.pdf` |
+| `fig/story_girl.webp` | `supp/supp_story_girl.pdf` |
+| `fig/story_angel.webp` | `supp/supp_story_angel.pdf` |
+| `method.webp` | `methodology_full_paper.pdf` |
+
+Rasterised at 260–480 dpi with `pdftoppm`, downscaled to 1500–2600 px wide and
+saved as WebP at quality 86. `fig09_awi_quant_v2.pdf` is deliberately left out:
+it is the quantitative AWI figure.
+
+Logos and favicon are carried over from `crossover_sketch`; the social preview is
+cut from the teaser.
+
+## Files
+
+- `index.html`, `assets/style.css`, `assets/site.js`
+- `assets/img/fig/` — the paper figures
+- `assets/img/method.webp` — the full pipeline figure
+- `assets/video/draw_once.mp4` — the project video
+
+Total: about 22 MB, the video included.
