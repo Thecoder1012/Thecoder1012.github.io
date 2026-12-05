@@ -94,15 +94,15 @@ cut from the teaser.
 - `controlsketch_story.zip` — the dataset, served from the page
 - `assets/video/draw_once.mp4` — the project video
 
-Total: about 35 MB — 18.6 MB video, 13.6 MB dataset, 3 MB figures and page.
+Total: about 30 MB — 18.6 MB video, 8.1 MB dataset, 3 MB figures and page.
 Both large files are well under GitHub's 100 MB per-file limit.
 
 ## The dataset download
 
-`controlsketch_story.zip` (13.6 MB) sits next to `index.html` and is linked from
+`controlsketch_story.zip` (8.1 MB) sits next to `index.html` and is linked from
 the hero's **Dataset** button and from the download button in the benchmark
-section, both as `./controlsketch_story.zip`. It holds 207 per-story archives,
-each with one `sketch/*.png`, ten `story/*.txt` and ten `static_prompt/*.txt`.
+section, both as `./controlsketch_story.zip`. It unzips to one folder per story, each with one `sketch/<id>.png`, ten
+`story/*.txt` and ten `static_prompt/*.txt`, plus a README.
 
 If you would rather host it off the repository (Hugging Face, Drive), replace
 those two `href`s with the external URL and delete the zip from the folder —
