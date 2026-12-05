@@ -1,374 +1,339 @@
-/* Crossover Sketching: project page */
-:root {
-  --paper: #ffffff;
-  --bench: #f2f3f5;
-  --ink: #000000;
-  --graphite: #5f6368;
-  --hairline: #e1e3e8;
-  --unused: #b4b4bc;
-  --c0: #d95c34;   /* lineage colours: one per parent, as in the paper */
-  --c1: #20a078;
-  --c2: #4469da;
-  --c3: #cf409f;
-  --c4: #dca72f;
-  --t-coral: #e2675b;   /* title letters, as \titlecrossover in the paper */
-  --t-orange: #e59f39;
-  --t-teal: #2aa697;
-  --t-blue: #5a8bda;
-  --t-purple: #825dca;
-  --t-pink: #dd5894;
-  --good: #006400;
-  --bad: #c62828;
-  --sans: "Google Sans", "Google Sans Text", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --hand: "Ink Free", "Patrick Hand", "Segoe Print", cursive;
-  --wrap: 1160px;
-  --radius-lg: 18px;
-  --radius-sm: 10px;
-  color-scheme: light;
-}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crossover Sketching: Creating Child Sketches from the Strokes of Their Parents</title>
+  <meta name="description" content="Given parent sketches and a target word, Crossover Sketching creates a child sketch using only copies of the parents’ strokes, each bent slightly.">
+  <meta name="author" content="Arkaprabha Basu, Chaitat Utintu, Yi-Zhe Song">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crossover Sketching: Creating Child Sketches from the Strokes of Their Parents">
+  <meta property="og:description" content="Creating child sketches from the strokes of their parents.">
+  <meta property="og:url" content="https://thecoder1012.github.io/crossover_sketch/">
+  <meta property="og:image" content="https://thecoder1012.github.io/crossover_sketch/assets/img/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://thecoder1012.github.io/crossover_sketch/">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to content</a>
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--sans); font-size: 17px; line-height: 1.6;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-img, video, svg { display: block; max-width: 100%; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--c2); outline-offset: 3px; border-radius: 4px; }
-button { font: inherit; color: inherit; }
-.wrap { width: min(var(--wrap), 100% - 32px); margin-inline: auto; }
-.narrow { width: min(760px, 100% - 32px); margin-inline: auto; }
-.hand { font-family: var(--hand); font-weight: 700; letter-spacing: 0.01em; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 50; }
-.skip:focus { left: 8px; }
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand paper-title" href="#top"><span class="cross"><span class="t-coral">C</span><span class="t-orange">r</span><span class="t-teal">o</span><span class="t-blue">s</span><span class="t-purple">s</span><span class="t-pink">o</span><span class="t-coral">v</span><span class="t-orange">e</span><span class="t-teal">r</span></span> <img class="sketching" src="./assets/img/sketching.svg" alt="Sketching" width="70" height="12"></a>
+    <div class="bar-logos" aria-hidden="true">
+      <img src="./assets/img/logo-sketchx.png" alt="">
+      <img src="./assets/img/logo-costar.png" alt="">
+      <img class="cdt" src="./assets/img/logo-cdt.png" alt="">
+    </div>
+    <nav aria-label="Page sections">
+      <a href="#video">Video</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#play">Game</a>
+      <a href="#method">Method</a>
+      <a href="#uses">Use cases</a>
+      <a href="#scenes">Scenes</a>
+      <a href="#results">Results</a>
+      <!-- <a href="#bibtex">BibTeX</a> -->
+    </nav>
+  </div>
+</header>
 
-/* ---------------------------------------------------------------- top bar */
-.topbar {
-  position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
-  border-bottom: 1px solid transparent; transition: border-color 0.2s;
-}
-.topbar.scrolled { border-bottom-color: var(--hairline); }
-.topbar .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
-.topbar .brand { font-weight: 700; text-decoration: none; white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
-.topbar.scrolled .brand { opacity: 1; }
-.topbar .bar-logos { display: flex; align-items: center; gap: 14px; padding-left: 18px; border-left: 1px solid var(--hairline); opacity: 0; transition: opacity 0.2s; }
-.topbar .bar-logos img { height: 22px; width: auto; }
-.topbar .bar-logos img.cdt { height: 27px; }
-.topbar.scrolled .bar-logos { opacity: 1; }
-.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 0 0 28px; }
-.logos img { height: 30px; width: auto; }
-.logos img.cdt { height: 38px; }
-.topbar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.topbar nav::-webkit-scrollbar { display: none; }
-.topbar nav a { text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 15px; color: var(--graphite); white-space: nowrap; }
-.topbar nav a:hover, .topbar nav a.on { color: var(--ink); background: var(--bench); }
+<main id="top">
+  <!-- ============================================================ hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="logos">
+          <img src="./assets/img/logo-sketchx.png" alt="SketchX" width="94" height="30">
+          <img src="./assets/img/logo-costar.png" alt="CoSTAR National Lab" width="139" height="30">
+          <img class="cdt" src="./assets/img/logo-cdt.png" alt="UKRI AI Centre for Doctoral Training in AI for Digital Media Inclusion" width="214" height="38">
+        </div>
+        <h1 class="paper-title"><span class="cross"><span class="t-coral">C</span><span class="t-orange">r</span><span class="t-teal">o</span><span class="t-blue">s</span><span class="t-purple">s</span><span class="t-pink">o</span><span class="t-coral">v</span><span class="t-orange">e</span><span class="t-teal">r</span></span> <img class="sketching" src="./assets/img/sketching.svg" alt="Sketching" width="70" height="12"></h1>
+        <p class="subtitle">Creating Child Sketches from the Strokes of Their Parents</p>
+        <p class="authors">
+          <a href="https://thecoder1012.github.io/">Arkaprabha Basu</a><sup>1,2</sup>,&nbsp;
+          <a href="https://chaitron.github.io/">Chaitat Utintu</a><sup>1,3</sup>,&nbsp;
+          <a href="https://www.surrey.ac.uk/people/yi-zhe-song">Yi-Zhe Song</a><sup>1</sup>
+        </p>
+        <p class="affil"><span><sup>1</sup>SketchX, CVSSP, University of Surrey</span><span><sup>2</sup>CoSTAR National Lab</span><span><sup>3</sup>UKRI AI: CDT in AI for Digital Media Inclusion</span></p>
+        <div class="links" aria-label="Publication links">
+          <!-- Paper: put paper.pdf next to index.html, then uncomment.
+          <a href="./paper.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.6H8V12zm0 3.4h8V17H8v-1.6zm0 3.4h5v1.6H8v-1.6z"/></svg>Paper</a>
+          -->
+          <!-- arXiv: replace ARXIV_ID, then uncomment.
+          <a href="https://arxiv.org/abs/ARXIV_ID" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7l3 4h6v14H4V3zm2 2v14h12V9h-5L10 5H6z"/></svg>arXiv</a>
+          -->
+          <a href="https://github.com/Thecoder1012/crossover_sketch" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 011-2.7 3.6 3.6 0 01.1-2.7s.8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 011 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>Code</a>
+          <a href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Video</a>
+          <a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.3V21h3.7L17.8 9.9l-3.7-3.7L3 17.3zM20.7 7a1 1 0 000-1.4l-2.3-2.3a1 1 0 00-1.4 0l-1.8 1.8 3.7 3.7L20.7 7z"/></svg>Game</a>
+        </div>
+      </div>
 
-/* ---------------------------------------------------------------- hero */
-.hero { padding: 40px 0 56px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
-.paper-title .t-coral { color: var(--t-coral); }
-.paper-title .t-orange { color: var(--t-orange); }
-.paper-title .t-teal { color: var(--t-teal); }
-.paper-title .t-blue { color: var(--t-blue); }
-.paper-title .t-purple { color: var(--t-purple); }
-.paper-title .t-pink { color: var(--t-pink); }
-.paper-title .cross { white-space: nowrap; }
-.paper-title img.sketching { display: inline-block; width: auto; height: 0.832em; vertical-align: -0.082em; max-width: none; }
-.hero h1 { font-size: clamp(46px, 6.4vw, 88px); line-height: 0.98; letter-spacing: -0.035em; margin: 0 0 18px; font-weight: 700; }
-.hero .subtitle { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.3; margin: 0 0 28px; max-width: 30ch; }
-.authors { margin: 0 0 6px; font-size: 18px; }
-.authors a { text-decoration: none; border-bottom: 1px solid var(--hairline); }
-.authors a:hover { border-bottom-color: var(--ink); }
-.authors sup, .affil sup { font-size: 0.62em; margin-left: 1px; }
-.authors a { white-space: nowrap; }
-.affil { margin: 0 0 26px; color: var(--graphite); font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; }
-.links a, .links span {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
-  background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
-}
-.links a svg { width: 17px; height: 17px; fill: currentColor; }
-.links a:hover { background: #2a2a2a; }
-.links span.pending { background: var(--bench); color: var(--graphite); font-weight: 500; }
+      <figure class="pedigree" id="hero" aria-label="A child sketch being made from its parents' strokes">
+        <svg id="hero-svg" viewBox="0 0 760 840" role="img" aria-labelledby="hero-cap"></svg>
+        <figcaption class="caption hand" id="hero-cap"></figcaption>
+        <p class="note">Crossover Sketching in action</p>
+        <div class="playlist" id="hero-list" role="group" aria-label="Choose an example"></div>
+      </figure>
+    </div>
+  </div>
 
-.pedigree { position: relative; }
-.pedigree svg { width: 100%; height: auto; overflow: visible; }
-.pedigree .caption { text-align: center; margin: 4px 0 0; font-size: 26px; min-height: 1.4em; }
-.pedigree .note { text-align: center; color: var(--graphite); font-size: 14px; margin: 2px auto 0; max-width: 44ch; }
-.playlist { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.playlist button {
-  border: 1px solid var(--hairline); background: var(--paper); border-radius: 999px; padding: 3px 12px 4px;
-  font-family: var(--hand); font-weight: 700; font-size: 17px; cursor: pointer; color: var(--graphite);
-}
-.playlist button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
-.playlist button:hover { color: var(--ink); }
+  <!-- ============================================================ video -->
+  <section class="bench" id="video">
+    <div class="wrap">
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="./assets/img/video-poster.jpg" width="1920" height="1080" aria-label="Crossover Sketching video">
+          <source src="./assets/video/crossover_sketching_4min.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
 
-/* ---------------------------------------------------------------- sections */
-section { padding: 72px 0; }
-section.bench { background: var(--bench); }
-h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 700; }
-h3 { font-size: 21px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.005em; }
-.lead { font-size: 19px; line-height: 1.55; max-width: 64ch; margin: 0 0 32px; }
-.small { font-size: 14px; color: var(--graphite); }
-figure { margin: 0; }
-figcaption { font-size: 15px; color: var(--graphite); margin-top: 12px; max-width: 80ch; }
+  <!-- ============================================================ abstract -->
+  <section id="abstract" class="abstract">
+    <div class="narrow">
+      <h2>Abstract</h2>
+      <p>Strokes do not care which object they belong to: bent a little, the strokes of a fish’s fin become the antlers of a deer, and a dog’s ears become its ears. Can a new object then be built entirely from strokes we already have? We introduce <strong>crossover sketching</strong>: given two or more parent sketches and a target word, we assemble a child using only copies of the parents’ strokes, each bent slightly; no stroke is drawn and the parents stay untouched.</p>
+      <p>Score distillation bends strokes well, but cannot tell which strokes belong to the new object, so the result stays cluttered, one parent takes over, and the parents still show through. A person sees all of this at a glance, and so does a vision–language model, so we let one referee the optimisation. Verified pruning drops a weak stroke only if the referee still sees the target without it, contrastive steering pulls the child towards the target and away from its parents, and a simple floor makes every parent contribute.</p>
+      <p>On ControlSketch and Sketchy, children are recognised 30% and 43% more often than without the referee, and were rarely mistaken for a parent in a user study. The method scales to five parents and, qualitatively, to simple scenes, and because every stroke is inherited, children keep their parents’ drawing style, offering a way to grow sketch datasets without drawing anything.</p>
+    </div>
+  </section>
 
-.figure-wide img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+  <!-- ============================================================ game -->
+  <section class="bench" id="play">
+    <div class="wrap">
+      <h2>You vs. Crossover Sketching</h2>
+      <p class="lead">Same parents, same target. Build yours from their strokes, then compare.</p>
+      <div class="puzzles" id="puzzles" role="group" aria-label="Choose a puzzle"></div>
 
-.video-frame { border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--hairline); aspect-ratio: 16 / 9; }
-.video-frame video { width: 100%; height: 100%; }
+      <div class="game" id="game">
+        <div class="parents" id="game-parents"></div>
+        <div class="panel board" id="board-panel">
+          <div class="label"><span>You</span><span class="hand" id="game-target"></span></div>
+          <svg id="board" class="sk child-ink" viewBox="2 2 508 508" aria-label="Your sketch. Copied strokes can be moved and bent."></svg>
+          <div class="toolbar">
+            <button class="btn" id="g-all" type="button">Copy all</button>
+            <button class="btn" id="g-undo" type="button" disabled>Undo</button>
+            <button class="btn" id="g-clear" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="panel board ours-panel" id="ours-panel">
+          <div class="label"><span>Crossover Sketching</span><span id="ours-step"></span></div>
+          <svg id="ours" class="sk child-ink" viewBox="2 2 508 508" aria-label="Our result, optimised step by step."></svg>
+          <div class="ours-cover" id="ours-cover">
+            <button class="btn primary" id="g-ours" type="button">Show ours</button>
+          </div>
+          <div class="toolbar"><button class="btn" id="g-replay" type="button" hidden>Replay</button></div>
+        </div>
+      </div>
 
-.abstract p { font-size: 18px; line-height: 1.7; margin: 0 0 1em; }
+      <div class="stats" id="g-stats" aria-live="polite"></div>
+      <div class="verdict" id="g-verdict" aria-live="polite"></div>
+      <ol class="howto">
+        <li data-n="1">Click or drag a parent stroke to copy it.</li>
+        <li data-n="2">Drag a copy to move it; drag its handles to bend it.</li>
+        <li data-n="3">Double-click a copy, or press Delete, to remove it.</li>
+      </ol>
+    </div>
+  </section>
 
-/* ---------------------------------------------------------------- strokes */
-.sk { background: var(--paper); }
-.sk path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-body.ink-black .child-ink path.copy { stroke: var(--ink) !important; }
+  <!-- ============================================================ method -->
+  <section id="method">
+    <div class="wrap">
+      <h2>Method</h2>
+      <figure class="figure-wide">
+        <img src="./assets/img/method.webp" width="2400" height="1143" loading="lazy" alt="Method overview: parent strokes are copied and bent by score distillation; parent necessity makes every parent contribute; a vision–language referee verifies removals and steers the child away from its parents.">
+      </figure>
+      <ol class="ideas">
+        <li><h3>Stroke donation</h3><p>Every parent stroke is copied into the child. Score distillation decides which copies stay and bends them slightly towards the target. No stroke is drawn.</p></li>
+        <li><h3>Parent necessity</h3><p>The child must match the target better than any single parent’s share of it, and every parent keeps a minimum number of strokes.</p></li>
+        <li><h3>Referee-guided optimisation</h3><p>A vision–language model verifies each pruning step and steers the child towards the target and away from its parents.</p></li>
+      </ol>
 
-/* ---------------------------------------------------------------- game */
-.puzzles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
-.chip {
-  border: 1px solid var(--hairline); background: var(--paper); border-radius: 999px; padding: 6px 14px 7px; cursor: pointer;
-  font-size: 15px; line-height: 1.2; color: var(--ink);
-}
-.chip .hand { font-size: 18px; }
-.chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.chip:hover { border-color: var(--graphite); }
-.game { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.ours-panel { position: relative; }
-.ours-cover { position: absolute; inset: 44px 12px 12px; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; background: rgba(255,255,255,.92); border-radius: var(--radius-sm); padding: 24px; }
-.ours-cover p { margin: 0; max-width: 26ch; color: var(--graphite); }
-.ours-cover[hidden] { display: none; }
-.board .toolbar { margin-top: 10px; min-height: 40px; }
-#hero-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.game .parents { display: grid; gap: 14px; }
-.panel { background: var(--paper); border-radius: var(--radius-lg); padding: 10px; border: 1px solid var(--hairline); }
-.panel .label { display: flex; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; align-items: baseline; padding: 2px 6px 6px; font-size: 14px; color: var(--graphite); }
-.panel .label .hand { font-size: 22px; color: var(--ink); }
-.parent-svg path { cursor: pointer; transition: stroke-width 0.1s; }
-.parent-svg path:hover { stroke-width: 8; }
-.board { position: relative; }
-.board svg { width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
-.board .copy { cursor: grab; }
-.board .copy.sel { stroke-width: 7.5; }
-.board .hit { stroke: transparent; stroke-width: 22; fill: none; cursor: grab; }
-.board .ghost { stroke: var(--unused); stroke-dasharray: 6 7; stroke-width: 2.5; fill: none; pointer-events: none; }
-.board .arm { stroke: var(--graphite); stroke-width: 1.5; stroke-dasharray: 3 4; pointer-events: none; }
-.board .knob { fill: #fff; stroke: var(--ink); stroke-width: 2.5; cursor: move; }
-.board .knob.end { fill: var(--ink); }
-.board .empty { fill: var(--graphite); font-size: 17px; text-anchor: middle; pointer-events: none; }
-.board .target { font-family: var(--hand); font-weight: 700; font-size: 30px; fill: var(--ink); text-anchor: end; pointer-events: none; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-.btn {
-  border: 1px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15px; cursor: pointer;
-}
-.btn.primary { background: var(--ink); color: #fff; }
-.btn:disabled { opacity: 0.4; cursor: default; }
-.btn:hover:not(:disabled) { background: var(--bench); }
-.btn.primary:hover:not(:disabled) { background: #2a2a2a; }
-.stats { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--graphite); margin-top: 10px; }
-.stats b { color: var(--ink); font-weight: 600; }
-.howto { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; font-size: 15px; }
-.howto li { padding-left: 34px; position: relative; }
-.howto li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
-.ours-panel[hidden] { display: none; }
-.verdict { margin-top: 10px; font-size: 15px; }
-.verdict .score { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-right: 6px; }
+      <div class="viewer" id="watch">
+        <div class="viewer-head">
+          <h3>Inside a run</h3>
+          <div class="runs" id="runs" role="group" aria-label="Choose a run"></div>
+        </div>
+        <div class="explorer">
+          <div class="parents" id="x-parents"></div>
+          <div class="childcol">
+            <div class="panel childbox">
+              <div class="label"><span id="x-step">Step 0</span><span class="hand" id="x-target"></span></div>
+              <svg id="x-child" class="sk child-ink" viewBox="2 2 508 508" aria-label="The child at the selected step."></svg>
+            </div>
+            <div class="transport">
+              <button class="play" id="x-play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="x-play-icon"><path d="M7 4v16l13-8z"/></svg></button>
+              <input type="range" id="x-scrub" min="0" max="1000" value="0" aria-label="Optimisation step">
+            </div>
+          </div>
+          <div class="side">
+            <div class="readout"><div class="big" id="x-kept">–</div><div>strokes kept</div></div>
+            <div class="panel">
+              <div class="label"><span>Referee confidence (log-odds)</span></div>
+              <svg id="x-chart" class="chart" viewBox="0 0 320 210" aria-label="The referee's confidence in the target and in each parent over the run."></svg>
+              <div class="legend" id="x-legend"></div>
+            </div>
+            <p class="phase" id="x-phase" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* ---------------------------------------------------------------- run viewer (in Method) */
-.viewer { margin-top: 56px; background: var(--bench); border-radius: var(--radius-lg); padding: 22px 24px 24px; }
-.viewer-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 18px; }
-.viewer-head h3 { margin: 0 6px 0 0; }
-.runs { display: flex; flex-wrap: wrap; gap: 6px; }
-.runs .chip { padding: 3px 12px 4px; }
-.runs .chip .hand { font-size: 17px; }
-.runs .chip .small { font-size: 12.5px; margin-left: 3px; }
-.explorer { display: grid; grid-template-columns: 92px minmax(0, 440px) minmax(0, 380px); gap: 24px; align-items: start; justify-content: center; }
-.explorer .parents { display: grid; gap: 8px; }
-.explorer .parents .panel { padding: 4px 4px 2px; border-radius: var(--radius-sm); }
-.explorer .parents .label { padding: 0; justify-content: center; }
-.explorer .parents .label .hand { font-size: 15px; line-height: 1.2; }
-.explorer .parents[data-n="3"] svg { width: auto; height: 96px; margin-inline: auto; }
-.explorer .parents[data-n="4"] svg { width: auto; height: 76px; margin-inline: auto; }
-.explorer .parents[data-n="5"] svg { width: auto; height: 60px; margin-inline: auto; }
-.explorer .childbox { padding: 8px; }
-.explorer .childbox .label .hand { font-size: 24px; }
-.parent-svg .phit { stroke: transparent; stroke-width: 20; fill: none; cursor: pointer; pointer-events: stroke; }
-.parent-svg path.hover { stroke-width: 9; }
-.side { display: grid; gap: 12px; }
-.readout { font-size: 15px; line-height: 1.4; }
-.readout .big { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-.phase { min-height: 2.9em; font-size: 15px; margin: 0; }
-.chart text { font-size: 11px; fill: var(--graphite); font-family: var(--sans); }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--graphite); }
-.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
-.transport { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.transport input[type="range"] { flex: 1; accent-color: var(--ink); }
-.play { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; cursor: pointer; display: grid; place-items: center; flex: none; }
-.play svg { width: 16px; height: 16px; fill: #fff; }
+  <!-- ============================================================ use cases -->
+  <section class="bench chapter" id="uses">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Use cases</h2>
+        <label class="switch"><input type="checkbox" class="ink-toggle" checked> Colour by parent</label>
+      </div>
+      <div class="uc-targets">
+        <div class="uc-copy">
+          <h3>One pair, many targets</h3>
+          <p>The same two parents give a different child for every target word.</p>
+          <div class="words" id="t-words" role="group" aria-label="Target word"></div>
+        </div>
+        <div class="uc-stage">
+          <div class="t-parents" id="t-parents"></div>
+          <div class="panel t-child"><svg id="t-child" class="sk child-ink" viewBox="2 2 508 508" aria-label="The child for the selected target word."></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* ---------------------------------------------------------------- method */
-.ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 36px 0 0; padding: 0; list-style: none; }
-.ideas li { border-top: 3px solid var(--ink); padding-top: 14px; }
-.ideas li:nth-child(1) { border-top-color: var(--c0); }
-.ideas li:nth-child(2) { border-top-color: var(--c1); }
-.ideas li:nth-child(3) { border-top-color: var(--c2); }
-.ideas p { margin: 0; font-size: 16px; }
+  <section class="chapter" id="more-parents" data-nav="uses">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div><h3>More parents, richer children</h3><p>The same target from two to five parents.</p></div>
+        <div class="seg" id="m-seg" role="group" aria-label="Number of parents"><span>Parents</span></div>
+      </div>
+      <div class="more-grid" id="m-grid"></div>
+    </div>
+  </section>
 
-/* ---------------------------------------------------------------- results */
-.results-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-.bars { display: grid; gap: 22px; }
-.bars h3 { margin-bottom: 10px; }
-.bar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 14px; margin: 5px 0; }
-.bar .track { height: 18px; background: var(--bench); border-radius: 4px; overflow: hidden; }
-.bar .fill { display: block; height: 100%; width: 0; background: #9aa0a6; border-radius: 4px; transition: width 1s cubic-bezier(.2, .7, .2, 1); }
-.bar.ours .fill { background: var(--good); }
-.bar.unl .fill { background: #7fb77e; }
-.bar.ours { font-weight: 700; }
-.bar .v { font-variant-numeric: tabular-nums; text-align: right; }
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; }
-.tile .num { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--good); }
-.tile .what { font-weight: 600; margin: 6px 0 2px; }
-.tile .vs { font-size: 14px; color: var(--graphite); }
-.subhead { margin: 56px 0 16px; }
+  <section class="bench chapter" id="cross" data-nav="uses">
+    <div class="wrap two-up">
+      <div>
+        <h3>Parents from different datasets</h3>
+        <p>One parent from ControlSketch, one from Sketchy.</p>
+        <div class="pair-grid" id="x-grid"></div>
+      </div>
+      <div>
+        <h3>Unlabelled parents</h3>
+        <p>The referee is not told what the parents are. It names them itself, and its names are shown in quotes.</p>
+        <div class="unl-list" id="u-list"></div>
+      </div>
+    </div>
+  </section>
 
-/* ---------------------------------------------------------------- use cases and scenes */
-section.chapter { padding: 64px 0; }
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 30px; }
-.section-head h2 { margin: 0; }
-.chapter h3 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 6px; }
-.chapter-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; margin-bottom: 24px; }
-.chapter-head p, .uc-copy p, .two-up > div > p, .sf-copy p { margin: 0; color: var(--graphite); max-width: 56ch; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
-.filters:empty { display: none; }
-.filters .chip { padding: 3px 12px 4px; }
-.switch { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; user-select: none; }
-.switch input { appearance: none; width: 44px; height: 26px; border-radius: 999px; background: var(--unused); position: relative; cursor: pointer; transition: background 0.15s; margin: 0; }
-.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
-.switch input:checked { background: var(--ink); }
-.switch input:checked::after { transform: translateX(18px); }
-.more { margin: 20px auto 0; display: block; }
-.card { background: var(--paper); border: 1px solid var(--hairline); border-radius: var(--radius-sm); }
-button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0; }
-button.card:hover { border-color: var(--graphite); }
-.cap { font-family: var(--hand); font-weight: 700; line-height: 1.2; }
-.pmini { margin: 0; text-align: center; min-width: 0; }
-.pmini svg { width: 100%; height: auto; border-radius: 8px; background: #fafafa; }
-.pmini figcaption { margin: 2px 0 0; color: var(--ink); font-family: var(--hand); font-weight: 700; font-size: 15px; line-height: 1.15; overflow-wrap: anywhere; }
-.pmini .ds { display: block; font-family: var(--sans); font-weight: 500; font-size: 11px; color: var(--graphite); }
-.pmini .read { display: block; font-family: var(--sans); font-weight: 500; font-size: 12px; color: var(--graphite); }
+  <section class="chapter" id="grow" data-nav="uses">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div><h3>Growing sketch datasets</h3><p>Categories that ControlSketch and Sketchy lack, and more examples of the ones they have, each in its dataset’s style.</p></div>
+        <div class="tabs" id="g-tabs" role="tablist" aria-label="Dataset growth"></div>
+      </div>
+      <div class="filters" id="g-filters"></div>
+      <div class="wall" id="g-wall"></div>
+      <button class="btn more" id="g-more" type="button" hidden>Show more</button>
+    </div>
+  </section>
 
-.uc-targets { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 48px; align-items: center; }
-.words { display: grid; gap: 2px; margin-top: 26px; justify-items: start; }
-.words button { font-family: var(--hand); font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.15; border: 0; background: none; padding: 0 4px; cursor: pointer; color: var(--unused); }
-.words button[aria-pressed="true"] { color: var(--ink); }
-.words button:hover { color: var(--graphite); }
-.uc-stage { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; }
-.t-parents { display: grid; gap: 12px; }
-.t-parents .pmini { background: var(--paper); border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 6px 6px 4px; }
-.t-child { padding: 12px; }
+  <!-- ============================================================ scenes -->
+  <section class="bench chapter" id="scenes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Scenes</h2>
+        <label class="switch"><input type="checkbox" class="ink-toggle" checked> Colour by parent</label>
+      </div>
+      <div class="scene-feature">
+        <div class="panel sf-canvas"><svg id="sf-child" class="sk child-ink" viewBox="2 2 508 508" aria-label="A scene assembled from five object sketches."></svg></div>
+        <div class="sf-copy">
+          <p class="sf-prompt hand" id="sf-prompt"></p>
+          <p>Five object sketches and a caption. Every stroke of the scene is inherited from the objects.</p>
+          <div class="sf-parents" id="sf-parents"></div>
+        </div>
+      </div>
+      <div class="scene-wall" id="scene-wall"></div>
+    </div>
+  </section>
 
-.seg { display: inline-flex; align-items: center; gap: 2px; background: var(--bench); border-radius: 999px; padding: 4px; }
-.seg span { font-size: 14px; color: var(--graphite); padding: 0 8px 0 12px; }
-.seg button { border: 0; background: none; border-radius: 999px; min-width: 40px; height: 34px; font-weight: 600; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.more-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-.mcard { padding: 8px; display: flex; flex-direction: column; }
-.mcard .cap { font-size: 19px; margin: 4px 2px 6px; }
-.mcard .ps { display: flex; gap: 4px; margin-top: auto; }
-.mcard .ps svg { flex: 1; min-width: 0; border-radius: 6px; background: #fafafa; }
-.fade { transition: opacity 0.25s; }
-.fade.out { opacity: 0.15; }
+  <section class="chapter" id="fscoco" data-nav="scenes">
+    <div class="wrap">
+      <div class="chapter-head">
+        <div><h3>Scenes across three datasets</h3><p>FS-COCO scene sketches combined with ControlSketch and Sketchy objects as parents.</p></div>
+      </div>
+      <div class="fs-grid" id="fs-grid"></div>
+    </div>
+  </section>
 
-.two-up { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
-.pair-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
-.pcard { padding: 8px; }
-.pcard .ps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.pcard .cap { font-size: 19px; text-align: center; margin: 2px 0 0; }
-.unl-list { display: grid; gap: 12px; margin-top: 22px; }
-.ucard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; align-items: center; padding: 10px; }
-.ucard .cap { font-size: 19px; text-align: center; }
+  <!-- ============================================================ results -->
+  <section class="bench" id="results">
+    <div class="wrap">
+      <h2>Results</h2>
+      <div class="results-grid">
+        <div class="bars" id="bars"></div>
+        <div>
+          <h3>User study</h3>
+          <p class="small" style="margin:0 0 18px">40 participants, blind comparison.</p>
+          <div class="tiles">
+            <div class="tile"><div class="num">97.5%</div><div class="what">target recognised</div><div class="vs">Stroke of Surprise 57.5%, VLM selection 0%</div></div>
+            <div class="tile"><div class="num">2.5%</div><div class="what">mistaken for a parent</div><div class="vs">Stroke of Surprise 25%, VLM selection 55%</div></div>
+            <div class="tile"><div class="num">87.5%</div><div class="what">preferred</div><div class="vs">Stroke of Surprise 12.5%, VLM selection 0%</div></div>
+            <div class="tile"><div class="num">67.5%</div><div class="what">judged hand-drawn</div><div class="vs">Stroke of Surprise 22.5%, VLM selection 30%</div></div>
+          </div>
+          <h3 class="subhead" style="margin-top:40px">Dataset style</h3>
+          <p style="margin:0;font-size:16px">A classifier trained only on real ControlSketch sketches recognises our children with an F1 of <b>85.7</b> (Stroke of Surprise: 59.8). A class learned from 20 of our children alone reaches <b>88.1</b> F1 on ControlSketch and <b>78.5</b> on Sketchy.</p>
+        </div>
+      </div>
 
-.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
-.wall .card { padding: 6px 6px 4px; }
-.wall .cap { font-size: 16px; text-align: center; }
+      <h3 class="subhead">Qualitative comparison</h3>
+      <figure class="figure-wide">
+        <img src="./assets/img/comparison.webp" width="2400" height="1581" loading="lazy" alt="Qualitative comparison: for six parent pairs and targets, methods that draw from text, an image editor, methods that reuse the given strokes, and ours.">
+        <figcaption>Text-to-sketch methods ignore the parents and the image editor works in pixels. Among methods that reuse the given strokes, VLM selection leaves the parents recognisable and Stroke of Surprise adds new strokes (black). Ours selects and slightly bends inherited strokes.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-.scene-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 40px; }
-.sf-canvas { padding: 14px; }
-.sf-copy .sf-prompt { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; margin: 0 0 14px; color: var(--ink); }
-.sf-parents { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
-.sf-parents .pmini { background: var(--paper); border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 4px 4px 3px; }
-.scene-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.scard { padding: 10px; }
-.scard .cap { font-size: 18px; margin: 6px 2px 2px; }
-.fs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.fcard { padding: 10px; display: flex; flex-direction: column; }
-.fcard .cap { font-size: 18px; margin: 6px 2px 8px; }
-.fcard .ps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: auto; }
-.fcard .pmini figcaption { display: none; }
-.fcard .replay { margin-top: 8px; align-self: flex-start; padding: 4px 12px; font-size: 13px; }
+  <!-- ============================================================ bibtex -->
+  <!-- BibTeX: replace ARXIV_ID, then uncomment this section and the "BibTeX" link in the top bar.
+  <section id="bibtex">
+    <div class="narrow bibwrap">
+      <div class="bib-head"><h2>BibTeX</h2><button class="btn" id="copy-bib" type="button">Copy</button></div>
+      <pre class="bib" id="bib-text">@article{basu2026crossover,
+  title   = {Crossover Sketching: Creating Child Sketches from the Strokes of Their Parents},
+  author  = {Basu, Arkaprabha and Utintu, Chaitat and Song, Yi-Zhe},
+  journal = {arXiv preprint arXiv:ARXIV_ID},
+  year    = {2026}
+}</pre>
+    </div>
+  </section>
+  -->
+</main>
 
-dialog.look { border: 0; border-radius: var(--radius-lg); padding: 0; width: min(1000px, 100vw - 24px); max-height: calc(100vh - 24px); }
-dialog.look::backdrop { background: rgba(0, 0, 0, 0.55); }
-.look .inner { padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: center; }
-.look .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.look .pgrid figure { border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 6px; }
-.look .pgrid figcaption { margin: 0; text-align: center; color: var(--ink); }
-.look .ctitle { font-family: var(--hand); font-weight: 700; font-size: 30px; text-align: center; margin: 6px 0 0; }
-.look .close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bench); cursor: pointer; font-size: 20px; }
+<footer>
+  <div class="wrap">
+    <p>This work is supported by the Arts and Humanities Research Council (AHRC) through the CoSTAR National Lab (AH/Y001060/1).</p>
+    <p>Parent sketches from ControlSketch, Sketchy and FS-COCO.</p>
+  </div>
+</footer>
 
-/* ---------------------------------------------------------------- bibtex, footer */
-pre.bib { background: var(--bench); border-radius: var(--radius-sm); padding: 18px 20px; overflow-x: auto; font-size: 14px; line-height: 1.5; margin: 0; }
-.narrow.bibwrap { width: min(880px, 100% - 32px); }
-.bib-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-footer { padding: 40px 0 56px; color: var(--graphite); font-size: 14px; border-top: 1px solid var(--hairline); }
-footer p { margin: 0 0 6px; }
+<dialog class="look" id="look" aria-label="Enlarged result">
+  <button class="close" type="button" id="look-close" aria-label="Close">×</button>
+  <div class="inner">
+    <div class="pgrid" id="look-parents"></div>
+    <div><svg id="look-child" class="sk child-ink" viewBox="2 2 508 508"></svg><p class="ctitle" id="look-title"></p></div>
+  </div>
+</dialog>
 
-/* ---------------------------------------------------------------- responsive */
-@media (max-width: 1040px) {
-  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
-  .hero .subtitle { max-width: none; }
-  .game { grid-template-columns: 1fr 1fr; }
-  .game .parents { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
-  .explorer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .explorer .parents { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
-  .explorer .parents .panel { width: 92px; }
-  .explorer .parents svg { height: auto !important; width: 100% !important; }
-  .results-grid, .uc-targets, .two-up, .scene-feature { grid-template-columns: 1fr; }
-  .more-grid, .scene-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 1120px) {
-  .topbar .bar-logos { display: none; }
-}
-@media (max-width: 720px) {
-  .logos { gap: 12px 20px; }
-  .logos img { height: 28px; }
-  .logos img.cdt { height: 34px; }
-  body { font-size: 16px; }
-  section { padding: 52px 0; }
-  .runs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .runs .chip { flex: none; }
-  .viewer { padding: 16px; }
-  .explorer { grid-template-columns: 1fr; }
-  .explorer .parents .panel { width: 72px; }
-  section.chapter { padding: 48px 0; }
-  .more-grid, .scene-wall, .pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .uc-stage { grid-template-columns: 84px minmax(0, 1fr); }
-  .game { grid-template-columns: 1fr; }
-  .howto, .ideas { grid-template-columns: 1fr; }
-  .tiles { grid-template-columns: 1fr 1fr; }
-  .bar { grid-template-columns: 112px minmax(0, 1fr) 40px; }
-  .look .inner { grid-template-columns: 1fr; }
-  .wall { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
-  .topbar .brand { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bar .fill, .fade { transition: none; }
-}
+<script src="./assets/data/finals.js"></script>
+<script src="./assets/data/index.js"></script>
+</body>
+</html>
