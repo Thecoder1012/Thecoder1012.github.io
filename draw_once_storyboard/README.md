@@ -36,21 +36,22 @@ one line.
 5. **Results** — the two full ten-shot storyboards, the multi-shot and
    single-shot comparisons, what a waypoint changes, and the two
    sketch-as-a-tool cases.
-6. **ControlSketch-Story** — what the benchmark is, the headline counts, the
-   three subject tiers with their class lists, the per-story directory layout,
-   two example sketches, and the download.
+6. **ControlSketch-Story** — the supplementary's tier table, with a Shots
+   column added, a summary row carrying the measured facts, and the three
+   DrawVideo subsets underneath for contrast. Then the download link. Nothing
+   else.
 7. **BibTeX** — commented out until the arXiv id exists.
 
 Every figure opens full size on click.
 
 ## Links to switch on later
 
-The Paper, arXiv and Code buttons are HTML comments inside `<div class="links">`.
+The Paper and arXiv buttons are HTML comments inside `<div class="links">`.
 Uncomment one to switch it on:
 
 1. **Paper** — put the PDF next to `index.html` as `paper.pdf`.
 2. **arXiv** — replace `ARXIV_ID`.
-3. **Code** — replace `https://github.com/USER/REPO`.
+3. **Code** — already on, pointing at `Thecoder1012/draw_once_msstoryboard`.
 4. **BibTeX** — replace `ARXIV_ID`, then uncomment the section at the end of
    `<main>` and the `BibTeX` link in the top bar's `<nav>`.
 
@@ -77,8 +78,11 @@ Rasterised at 260–480 dpi with `pdftoppm`, downscaled to 1500–2600 px wide a
 saved as WebP at quality 86. `fig09_awi_quant_v2.pdf` is deliberately left out:
 it is the quantitative AWI figure.
 
-`assets/img/bench/*.webp` are two input sketches taken straight from the dataset
-(`cs1_0002`, `cs1_0057`), margins trimmed, squared and resized to 420 px.
+Everything in the benchmark table comes from the supplementary's
+`tab:controlsketch_story`, except the Shots column and the summary row's last
+cell, which were measured over all 207 stories in `controlsketch_story.zip`:
+every story has exactly ten shots, every sketch is a 512×512 PNG, and the 2,070
+story prompts and 2,070 appearance prompts average 50 and 130 words.
 
 Logos and favicon are carried over from `crossover_sketch`; the social preview is
 cut from the teaser.
@@ -87,7 +91,6 @@ cut from the teaser.
 
 - `index.html`, `assets/style.css`, `assets/site.js`
 - `assets/img/fig/` — the paper figures
-- `assets/img/bench/` — two ControlSketch-Story example sketches
 - `controlsketch_story.zip` — the dataset, served from the page
 - `assets/video/draw_once.mp4` — the project video
 

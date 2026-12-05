@@ -72,9 +72,7 @@
           <!-- arXiv: replace ARXIV_ID, then uncomment.
           <a href="https://arxiv.org/abs/ARXIV_ID" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7l3 4h6v14H4V3zm2 2v14h12V9h-5L10 5H6z"/></svg>arXiv</a>
           -->
-          <!-- Code: replace USER/REPO, then uncomment.
-          <a href="https://github.com/USER/REPO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 011-2.7 3.6 3.6 0 01.1-2.7s.8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 011 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>Code</a>
-          -->
+          <a href="https://github.com/Thecoder1012/draw_once_msstoryboard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 011-2.7 3.6 3.6 0 01.1-2.7s.8-.3 2.8 1a9.6 9.6 0 015 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 011 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>Code</a>
           <a href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>Video</a>
           <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>Results</a>
           <a href="./controlsketch_story.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM4 19h16v2H4v-2z"/></svg>Dataset</a>
@@ -212,50 +210,29 @@
   <section class="bench" id="benchmark">
     <div class="wrap">
       <h2>ControlSketch-Story</h2>
-      <p class="lead">Existing multi-shot sketch benchmarks attach a structural condition to every shot, usually derived from finished frames. ControlSketch-Story poses the setting of the paper instead: one native drawing establishes the subject once, and the narrative carries it through every later shot. Built from the vector sketches of ControlSketch.</p>
-
-      <dl class="stats">
-        <div><dt>207</dt><dd>stories</dd></div>
-        <div><dt>2,070</dt><dd>shot annotations</dd></div>
-        <div><dt>40</dt><dd>character classes</dd></div>
-        <div><dt>1</dt><dd>sketch per story</dd></div>
-      </dl>
-
-      <div class="dscols">
-        <div>
-          <h3>Three subject tiers</h3>
-          <table class="tiers">
-            <thead><tr><th>Tier</th><th>Cls.</th><th>Stor.</th><th>Character classes</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Humanoid</th><td>8</td><td>79</td><td>angel, astronaut, robot, woman, child, man, mermaid, yoga</td></tr>
-              <tr><th scope="row">Expressive animal</th><td>17</td><td>84</td><td>cat, dog, rabbit, bear, horse, kangaroo, squirrel, deer, giraffe, elephant, lion, tiger, zebra, camel, cow, sheep, pig</td></tr>
-              <tr><th scope="row">Other creature</th><td>15</td><td>44</td><td>crab, fish, dragon, parrot, flamingo, duck, octopus, dolphin, whale, shark, lobster, spider, butterfly, bee, ant</td></tr>
-            </tbody>
-          </table>
-          <p class="small">For contrast, the DrawVideo subsets supply one sketch for every shot: AI-Generated (10 stories, 100 shots), AnimeShooter (96, 932) and Self-Collected (20, 201).</p>
-        </div>
-
-        <div>
-          <h3>One story</h3>
-          <pre class="tree">cs1_0002/
-├── sketch/
-│   └── cs1_0002.png          512×512, one per story
-├── static_prompt/
-│   └── cs1_0002_keyframe_0001.txt … 0010.txt
-└── story/
-    └── cs1_0002_keyframe_0001.txt … 0010.txt</pre>
-          <p>Each sketch is expanded into one ten-shot narrative: per shot, an appearance prompt <em>a<sub>k</sub></em> describing the look and scene, and a story prompt <em>s<sub>k</sub></em> describing the local action. Stories were drafted against a fixed protocol and then checked and edited by the authors.</p>
-          <div class="examples">
-            <img src="./assets/img/bench/cs1_0002.webp" width="420" height="420" loading="lazy" alt="Macaw sketch, cs1_0002">
-            <img src="./assets/img/bench/cs1_0057.webp" width="420" height="420" loading="lazy" alt="Mermaid sketch, cs1_0057">
-          </div>
-        </div>
+      <div class="tablewrap">
+      <table class="tiers">
+        <thead>
+          <tr><th scope="col">Subject tier</th><th scope="col">Cls.</th><th scope="col">Stor.</th><th scope="col">Shots</th><th scope="col">Character classes</th></tr>
+        </thead>
+        <tbody>
+          <tr class="t-human"><th scope="row">Humanoid</th><td>8</td><td>79</td><td>790</td><td>angel, astronaut, robot, woman, child, man, mermaid, yoga</td></tr>
+          <tr class="t-animal"><th scope="row">Expressive animal</th><td>17</td><td>84</td><td>840</td><td>cat, dog, rabbit, bear, horse, kangaroo, squirrel, deer, giraffe, elephant, lion, tiger, zebra, camel, cow, sheep, pig</td></tr>
+          <tr class="t-creature"><th scope="row">Other creature</th><td>15</td><td>44</td><td>440</td><td>crab, fish, dragon, parrot, flamingo, duck, octopus, dolphin, whale, shark, lobster, spider, butterfly, bee, ant</td></tr>
+          <tr class="sum"><th scope="row">ControlSketch-Story</th><td>40</td><td>207</td><td>2,070</td><td>1 sketch per story &middot; 512&times;512 PNG &middot; ten story and ten appearance prompts each &middot; ~50 and ~130 words per shot</td></tr>
+        </tbody>
+        <tbody class="other">
+          <tr><th scope="row">AI-Generated</th><td>&ndash;</td><td>10</td><td>100</td><td>1 sketch per shot</td></tr>
+          <tr><th scope="row">AnimeShooter</th><td>&ndash;</td><td>96</td><td>932</td><td>1 sketch per shot</td></tr>
+          <tr><th scope="row">Self-Collected</th><td>&ndash;</td><td>20</td><td>201</td><td>1 sketch per shot</td></tr>
+        </tbody>
+      </table>
       </div>
+      <p class="small tablenote">40 character classes in three tiers, ten shots per story and a single drawing for each. The DrawVideo subsets, by contrast, supply one sketch for every shot.</p>
 
       <div class="links dl">
         <a href="./controlsketch_story.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM4 19h16v2H4v-2z"/></svg>Download dataset &middot; 13 MB</a>
       </div>
-      <p class="small">207 per-story archives in one zip. Please also cite ControlSketch, whose sketches it is built from.</p>
     </div>
   </section>
 
