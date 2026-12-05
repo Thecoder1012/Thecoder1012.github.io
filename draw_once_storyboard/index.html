@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Draw Once, Tell the Story: Multi-Shot Video Generation from a Single Character Sketch</title>
-  <meta name="description" content="One character sketch and a written story become a multi-shot video in which the drawn character stays itself across every shot.">
+  <meta name="description" content="Multi-shot video generation from a single character sketch and a textual story.">
   <meta name="author" content="Arkaprabha Basu, Chaitat Utintu, Yi-Zhe Song">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
   <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css">
   <script src="./assets/site.js" defer></script>
 </head>
@@ -35,7 +35,6 @@
     <nav aria-label="Page sections">
       <a href="#video">Video</a>
       <a href="#abstract">Abstract</a>
-      <a href="#why">Why one sketch</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#benchmark">Benchmark</a>
@@ -83,8 +82,8 @@
 
       <figure class="figure-wide zoomable teaser">
         <img src="./assets/img/fig/teaser.webp" width="2400" height="1058" fetchpriority="high"
-             alt="One narrative at the top and two different character sketches on the left produce two complete multi-shot videos; each keeps the identity of its own drawing throughout.">
-        <figcaption><strong>Draw the character once; the story does the rest.</strong> One narrative (top) and two different character sketches (left) yield two complete multi-shot videos. The drawing decides <em>who</em> the character is &mdash; something no prompt could have told apart &mdash; while the narrative drives the actions, viewpoints and scenes.</figcaption>
+             alt="One narrative and two different character sketches yield two complete multi-shot videos, each keeping the identity of its own drawing.">
+        <figcaption>One narrative, two character sketches, two complete multi-shot videos.</figcaption>
       </figure>
     </div>
   </div>
@@ -106,147 +105,130 @@
   <section id="abstract" class="abstract">
     <div class="narrow">
       <h2>Abstract</h2>
-      <p>A storyboard sketch does two jobs: it establishes <em>who</em> a character is, and it specifies <em>where and how</em> that character appears in one shot. Current sketch-guided multi-shot video generation asks for both from every shot: the same character is redrawn per shot, and every redraw can change its identity.</p>
-      <p>Only the first job is irreplaceable: a character that does not yet exist cannot be photographed, and text cannot pin down a specific silhouette or costume. The second can be delegated to the narrative, with a sketch reintroduced only where text is the wrong tool. We therefore generate multi-shot video from a <strong>single</strong> character sketch and a textual story.</p>
-      <p>With no sketch re-pinning the character at every shot, identity must be carried by generation itself: <strong>Scored Canonical Anchoring</strong> (SCA) re-anchors the drawn character at every scene cut, <strong>Chained Presence Injection</strong> (CPI) keeps it present as text-driven keyframes progress an action within a shot, and <strong>Adaptive Waypoint Insertion</strong> (AWI) gives difficult keyframe transitions extra temporal support. We further introduce <strong>ControlSketch-Story</strong>, a single-sketch multi-shot benchmark.</p>
-    </div>
-  </section>
-
-  <!-- ============================================================ why -->
-  <section class="bench" id="why">
-    <div class="wrap">
-      <h2>Why one sketch</h2>
-      <p class="lead">A storyboard artist draws a character once, on a model sheet, and then draws shots. Asking one drawing to do both jobs, at every shot, is what goes wrong.</p>
-      <figure class="figure-wide zoomable">
-        <img src="./assets/img/fig/why.webp" width="2200" height="406" loading="lazy"
-             alt="Three failure cases: per-shot sketches give each shot its own protagonist; within a shot, artifacts accumulate down the chain; between far-apart keyframes, a full-body turn collapses into a head turn.">
-      </figure>
-      <ol class="problems">
-        <li><span class="n">a</span><p>Give every shot a sketch and every shot gets its own protagonist: drawings that barely differ become, once rendered, two different men.</p></li>
-        <li><span class="n">b</span><p>Within a shot, each keyframe remembers the last one's flaws, and artifacts pile up along the chain.</p></li>
-        <li><span class="n">c</span><p>Between far-apart keyframes the video runs out of frames but must still arrive, so it takes a shortcut: a full-body turn shrinks to a head turn.</p></li>
-      </ol>
+      <p>A storyboard sketch does two jobs: it establishes <em>who</em> a character is, and it specifies <em>where and how</em> that character appears in one shot. Current sketch-guided multi-shot video generation asks for both from every shot: the same character is redrawn per shot, and every redraw can change its identity. Only the first job is irreplaceable: a character that does not yet exist cannot be photographed, and text cannot pin down a specific silhouette or costume. The second can be delegated to the narrative, with a sketch reintroduced only where text is the wrong tool.</p>
+      <p>We therefore generate multi-shot video from a single character sketch and a textual story. With no sketch re-pinning the character at every shot, identity must be carried by generation itself: <em>Scored Canonical Anchoring</em> (SCA) re-anchors the drawn character at every scene cut, <em>Chained Presence Injection</em> (CPI) keeps it present as text-driven keyframes progress an action within a shot, and <em>Adaptive Waypoint Insertion</em> (AWI) gives difficult keyframe transitions extra temporal support. We further introduce <em>ControlSketch-Story</em>, a single-sketch multi-shot benchmark.</p>
     </div>
   </section>
 
   <!-- ============================================================ method -->
-  <section id="method">
+  <section class="bench" id="method">
     <div class="wrap">
       <h2>Method</h2>
-      <p class="lead">Three components, one for each of those three problems. Only the first shot is ever drawn.</p>
-
+      <figure class="figure-wide zoomable">
+        <img src="./assets/img/fig/why.webp" width="2200" height="406" loading="lazy"
+             alt="Three failure cases: a sketch per shot re-specifies the character, within-shot drift, and a large transition on a fixed video budget.">
+        <figcaption>Three problems with a sketch per shot. Click any figure to enlarge.</figcaption>
+      </figure>
       <figure class="figure-wide zoomable">
         <img src="./assets/img/fig/overview.webp" width="2600" height="828" loading="lazy"
-             alt="Method overview: SCA re-anchors the drawn character at every scene cut, CPI keeps it present through a shot's keyframe chain, and AWI splits difficult transitions with a waypoint.">
-        <figcaption>Click any figure to enlarge.</figcaption>
+             alt="Method overview: SCA across shots, CPI within a shot, AWI between keyframes.">
       </figure>
-
       <ol class="stages">
         <li class="stage" data-s="sca">
           <span class="tag">SCA</span>
           <h3>Scored Canonical Anchoring</h3>
-          <p>Keeps the character across scene cuts. Only the first shot is drawn; from then on each new anchor <em>A<sub>k</sub></em> carries that drawing's character, never the previous shot's. Several transfers are tried and the truest one is kept, scored on identity, on the shot's own scene text, and against the old background.</p>
+          <p>Only the first shot is drawn. Each later anchor carries that drawing's character, not the previous shot's, keeping the truest of several tries.</p>
         </li>
         <li class="stage" data-s="cpi">
           <span class="tag">CPI</span>
           <h3>Chained Presence Injection</h3>
-          <p>Stops flaws from piling up. As a shot unfolds, its anchor returns at every edit, quietly reminding each keyframe who the character really is &mdash; through attention rather than through the image, so the action is still free to move.</p>
+          <p>As a shot unfolds, its anchor returns at every edit through attention alone, so the action keeps moving but the character stays itself.</p>
         </li>
         <li class="stage" data-s="awi">
           <span class="tag">AWI</span>
           <h3>Adaptive Waypoint Insertion</h3>
-          <p>Handles the big jumps. Close keyframes simply share one video. When two lie far apart, that video becomes a trial run: its selected frame, the waypoint, splits the gap so that neither half runs out of frames.</p>
+          <p>Close keyframes share one video. When two lie far apart, a selected waypoint splits the gap so neither half runs out of frames.</p>
         </li>
       </ol>
-
-      <h3 class="subhead">Inside CPI</h3>
       <div class="figrow">
         <figure class="zoomable">
           <img src="./assets/img/fig/cpi_mech.webp" width="1800" height="614" loading="lazy"
-               alt="CPI mechanism: the pooled foreground mask of the anchor keeps only the character tokens, and an offset mutes the rest during joint attention.">
-          <figcaption>The previous keyframe knows the action; the anchor knows the character, but also its old scene. The pooled mask keeps only the character tokens, and an offset mutes the rest.</figcaption>
+               alt="CPI mechanism: a pooled mask keeps only the anchor's character tokens; an offset mutes the rest.">
+          <figcaption>Inside CPI.</figcaption>
         </figure>
         <figure class="zoomable">
           <img src="./assets/img/fig/cpi_comp.webp" width="1800" height="1218" loading="lazy"
-               alt="Three ways of expanding one shot from the same anchor: unrestricted multi-reference leaks artifacts, pure chaining freezes the pose, and CPI keeps identity from the anchor and motion from the previous keyframe.">
-          <figcaption>Unrestricted multi-reference lets the anchor's artifacts leak in. Pure chaining freezes the pose. CPI takes identity from the anchor, motion from the previous keyframe.</figcaption>
+               alt="One shot expanded from the same anchor three ways: unrestricted multi-reference, pure chaining, and CPI.">
+          <figcaption>Why CPI.</figcaption>
         </figure>
       </div>
-
-      <h3 class="subhead">The pipeline in full</h3>
-      <figure class="figure-wide zoomable">
-        <img src="./assets/img/method.webp" width="2600" height="2190" loading="lazy"
-             alt="Full pipeline: story decomposition into per-shot appearance, keyframe and transition prompts; single visual grounding of the first sketch; scored canonical anchoring; chained presence injection; and the adaptive waypoint gate before video generation.">
-        <figcaption>From the story, a planner emits per-shot appearance, keyframe and transition prompts, each routed to one stage. The first sketch is grounded once into identity, canonical cut, background and mask; every later shot is anchored to it; keyframes are chained with presence injected across all 60 blocks; and a curvature gate decides where a waypoint is needed before video generation.</figcaption>
-      </figure>
     </div>
   </section>
 
   <!-- ============================================================ results -->
-  <section class="bench" id="results">
+  <section id="results">
     <div class="wrap">
       <h2>Results</h2>
-      <p class="lead">One drawing per story. Everything else is generated.</p>
 
-      <h3 class="subhead" id="stories">A whole storyboard from one drawing</h3>
+      <h3 class="subhead">A whole storyboard from one drawing</h3>
       <figure class="figure-wide zoomable">
         <img src="./assets/img/fig/story_girl.webp" width="2600" height="1023" loading="lazy"
-             alt="Ten anchors across the top carry one woman from an emptied room at dawn to a coastal road at night; below, the derivative keyframes of seven shots, with bars marking shot boundaries.">
-        <figcaption>From an emptied room at dawn to a coastal road at night, the ten anchors (top) carry one woman through new places, light and weather, yet her dress and hair stay her own. Below, the derivative keyframes carry each action forward, bars marking the shot boundaries.</figcaption>
+             alt="Ten anchors carry one woman from an emptied room at dawn to a coastal road at night, with the derivative keyframes below.">
+        <figcaption>Ten anchors, then the keyframes within each shot.</figcaption>
       </figure>
       <figure class="figure-wide zoomable">
         <img src="./assets/img/fig/story_angel.webp" width="2600" height="1023" loading="lazy"
-             alt="A winged character travels from fog and moonlight to a red desert, a green-lit forest, a stained-glass hall, a stormy coast and a snowy summit, keeping the same wings, robe and silhouette.">
-        <figcaption>Wings across ten worlds &mdash; fog and moonlight, a red desert, a green-lit forest, a stained-glass hall, a stormy coast, a snowy summit. The ten anchors keep the same wings, robe and silhouette throughout.</figcaption>
+             alt="A winged character across ten worlds, keeping the same wings, robe and silhouette.">
+        <figcaption>The same, across ten worlds.</figcaption>
       </figure>
 
-      <h3 class="subhead">Against methods given more than we are</h3>
+      <h3 class="subhead">Comparisons</h3>
       <figure class="figure-wide zoomable">
         <img src="./assets/img/fig/multishot.webp" width="2095" height="1532" loading="lazy"
-             alt="Multi-shot comparison on two stories: DrawVideo receives a new sketch per shot and VACE grounds from the first frame, while ours uses one sketch for the first shot only.">
-        <figcaption><strong>Multi-shot.</strong> DrawVideo gets a new sketch for every shot; VACE grounds from the first frame; we get one sketch, for the first shot only. Red marks imperfect frames. At the bottom, the robe's blue clouds follow story&nbsp;2 through all ten shots &mdash; DrawVideo redraws them as flowers, VACE lets them come and go, ours keeps them from first shot to last.</figcaption>
+             alt="Multi-shot comparison with DrawVideo, which gets a sketch per shot, and VACE, which grounds from the first frame.">
+        <figcaption>Multi-shot. DrawVideo gets a sketch per shot, VACE the first frame; we get one sketch, for the first shot only.</figcaption>
       </figure>
       <figure class="figure-wide zoomable narrow-fig">
         <img src="./assets/img/fig/singleshot.webp" width="1500" height="1162" loading="lazy"
              alt="Single-shot comparison of five methods from one sketch and one prompt.">
-        <figcaption><strong>Single-shot.</strong> One sketch, one prompt, five methods. FlipSketch never leaves the line drawing, SketchVideo distorts the face, DrawVideo ends with two characters; ours keeps the hooded character to the final jump.</figcaption>
+        <figcaption>Single-shot. One sketch, one prompt, five methods.</figcaption>
       </figure>
 
       <h3 class="subhead">What a waypoint changes</h3>
       <figure class="figure-wide zoomable">
         <img src="./assets/img/fig/awi.webp" width="2095" height="1936" loading="lazy"
-             alt="Two AWI cases: an illumination change that floods in within 0.3 s without AWI and rises over 3.5 s with it, and a subject turn with camera move where the camera only follows once a waypoint is inserted.">
-        <figcaption><strong>(a) Illumination change.</strong> Without AWI, light floods through the window in 0.3&nbsp;s; with AWI it rises over 3.5&nbsp;s as he steps from the dark doorway into a sunlit room. <strong>(b) Subject turn with camera move.</strong> Without AWI the camera stays put while the rock slides in; with AWI she walks and turns, the camera follows, and only then does the rock enter.</figcaption>
+             alt="Two AWI cases: an illumination change and a subject turn with a camera move, with and without a waypoint.">
+        <figcaption>An illumination change, and a subject turn with a camera move.</figcaption>
       </figure>
 
       <h3 class="subhead">A sketch is still useful &mdash; just not ten times</h3>
       <div class="figrow">
         <figure class="zoomable">
           <img src="./assets/img/fig/scene.webp" width="2095" height="1387" loading="lazy"
-               alt="The same neck stretch played out before a church and by a mountain road, each scene laid out by a quick drawing.">
-          <figcaption><strong>As a scene layout.</strong> The same neck stretch plays out before a church and by a mountain road, each laid out by a quick drawing instead of a paragraph of text.</figcaption>
+               alt="The same neck stretch before a church and by a mountain road, each scene laid out by a quick drawing.">
+          <figcaption>As a scene layout.</figcaption>
         </figure>
         <figure class="zoomable">
           <img src="./assets/img/fig/shotedit.webp" width="2095" height="982" loading="lazy"
-               alt="An astronaut sketch replaces the man in a single shot, facing, turning, standing and walking away as he did, with the surrounding shots untouched.">
-          <figcaption><strong>To edit one shot.</strong> From another sketch, the astronaut steps into the man's place &mdash; facing, turning, standing and walking away just as he did. The story around him stays coherent.</figcaption>
+               alt="An astronaut sketch replaces the man in one shot; the surrounding shots are unchanged.">
+          <figcaption>To edit one shot.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   <!-- ============================================================ benchmark -->
-  <section id="benchmark">
-    <div class="narrow">
+  <section class="bench" id="benchmark">
+    <div class="wrap">
       <h2>ControlSketch-Story</h2>
-      <p>Existing multi-shot sketch benchmarks supply one sketch for every shot. <strong>ControlSketch-Story</strong> supplies one drawing for a whole story: 40 character classes in three tiers, ten shots per story, and a single sketch each.</p>
-      <p class="small">Release details will be added here alongside the code.</p>
+      <p class="lead">One drawing per story, not one per shot: 40 character classes in three tiers, ten shots each, with a story and an appearance prompt per shot.</p>
+      <div class="sketchrow">
+        <img src="./assets/img/bench/cs1_0002.webp" width="420" height="420" loading="lazy" alt="Macaw sketch">
+        <img src="./assets/img/bench/cs1_0011.webp" width="420" height="420" loading="lazy" alt="Fish sketch">
+        <img src="./assets/img/bench/cs1_0030.webp" width="420" height="420" loading="lazy" alt="Squirrel sketch">
+        <img src="./assets/img/bench/cs1_0057.webp" width="420" height="420" loading="lazy" alt="Mermaid sketch">
+        <img src="./assets/img/bench/cs1_0067.webp" width="420" height="420" loading="lazy" alt="Robot sketch">
+        <img src="./assets/img/bench/cs1_0083.webp" width="420" height="420" loading="lazy" alt="Horse sketch">
+        <img src="./assets/img/bench/cs1_0166.webp" width="420" height="420" loading="lazy" alt="Kangaroo sketch">
+        <img src="./assets/img/bench/cs1_0195.webp" width="420" height="420" loading="lazy" alt="Dragon sketch">
+      </div>
+      <p class="small">Release details to follow.</p>
     </div>
   </section>
 
   <!-- ============================================================ bibtex -->
   <!-- BibTeX: replace ARXIV_ID, then uncomment this section and the "BibTeX" link in the top bar.
-  <section id="bibtex" class="bench">
+  <section id="bibtex">
     <div class="narrow bibwrap">
       <div class="bib-head"><h2>BibTeX</h2><button class="btn" id="copy-bib" type="button">Copy</button></div>
       <pre class="bib" id="bib-text">@article{basu2026drawonce,
@@ -262,7 +244,7 @@
 
 <footer>
   <div class="wrap">
-    <p>This work is supported by the Arts and Humanities Research Council (AHRC) through the CoSTAR National Lab (AH/Y001060/1).</p>
+    <p>Supported by the Arts and Humanities Research Council (AHRC) through the CoSTAR National Lab (AH/Y001060/1).</p>
   </div>
 </footer>
 
